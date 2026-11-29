@@ -1,68 +1,312 @@
-{% extends "base.html" %}
-{% block content %}
-<section class="hero">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindIt | Lost & Found Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f3ff;
+            color: #252044;
+        }
+
+        header {
+            background: #30206d;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 28px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        .hero {
+            padding: 75px 8%;
+            background: linear-gradient(120deg, #ddd6fe, #c7d2fe);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin: 15px 0;
+        }
+
+        .hero h1 span {
+            color: #673ab7;
+        }
+
+        .hero p {
+            line-height: 1.7;
+            max-width: 500px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            margin-top: 22px;
+            margin-right: 10px;
+            background: #673ab7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #4527a0;
+        }
+
+        .hero-art {
+            font-size: 110px;
+            background: white;
+            border-radius: 50%;
+            width: 190px;
+            height: 190px;
+            display: grid;
+            place-items: center;
+            color: #673ab7;
+        }
+
+        .section {
+            padding: 50px 8%;
+        }
+
+        .section h2 {
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .item-card {
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px #30206d15;
+            border: 1px solid #e5ddff;
+        }
+
+        .item-card h3 {
+            margin: 15px 0;
+        }
+
+        .item-card p {
+            margin: 10px 0;
+            color: #5b5670;
+            line-height: 1.5;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .lost {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .found {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .report-box {
+            background: white;
+            max-width: 600px;
+            padding: 30px;
+            border-radius: 15px;
+            margin: auto;
+            box-shadow: 0 5px 20px #30206d15;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 17px;
+            border: 1px solid #d5c9f5;
+            border-radius: 7px;
+        }
+
+        footer {
+            background: #30206d;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        .message {
+            margin-top: 12px;
+            color: #15803d;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>FindIt 🔍</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#lost">Lost Items</a>
+        <a href="#found">Found Items</a>
+        <a href="#report">Report Item</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
     <div>
-        <span class="eyebrow">CAMPUS LOST & FOUND PORTAL</span>
+        <p><b>CAMPUS LOST & FOUND PORTAL</b></p>
         <h1>Lost something?<br><span>Find it here.</span></h1>
         <p>Report lost belongings, share found items and help return things to their owners.</p>
-        <div class="actions">
-            {% if session.get('user_id') %}
-                <a class="btn primary" href="{{ url_for('report') }}">Report an Item</a>
-                <a class="btn secondary" href="{{ url_for('dashboard') }}">My Dashboard</a>
-            {% else %}
-                <a class="btn primary" href="{{ url_for('register') }}">Get Started</a>
-                <a class="btn secondary" href="{{ url_for('login') }}">Login</a>
-            {% endif %}
-        </div>
+        <a href="#report" class="btn">Report an Item</a>
+        <a href="#found" class="btn">Explore Found Items</a>
     </div>
-    <div class="hero-art">
-        <div class="art-circle">⌕</div>
-        <div class="art-note">One campus. One community. Things find their way back.</div>
-    </div>
+
+    <div class="hero-art">⌕</div>
 </section>
 
 <section class="section" id="lost">
-    <div class="section-heading">
-        <div><span class="eyebrow">NEEDS HELP</span><h2>Recently Lost Items</h2></div>
-        <span class="count">{{ lost_items|length }} reports</span>
-    </div>
-    <div class="item-grid">
-        {% for item in lost_items %}
+    <h2>🔴 Recently Lost Items</h2>
+
+    <div class="item-grid" id="lostItems">
         <article class="item-card">
             <span class="tag lost">LOST</span>
-            <h3>{{ item['item_name'] }}</h3>
-            <p><b>Location:</b> {{ item['location'] }}</p>
-            <p>{{ item['description'] }}</p>
-            <p><b>Contact:</b> {{ item['contact'] }}</p>
+            <h3>HP Laptop</h3>
+            <p><b>Location:</b> College Library</p>
+            <p>Black HP laptop lost in the library.</p>
         </article>
-        {% else %}
-        <p class="empty">No lost items reported yet.</p>
-        {% endfor %}
+
+        <article class="item-card">
+            <span class="tag lost">LOST</span>
+            <h3>Student ID Card</h3>
+            <p><b>Location:</b> College Block</p>
+            <p>Student ID card lost near the classroom.</p>
+        </article>
     </div>
 </section>
 
 <section class="section" id="found">
-    <div class="section-heading">
-        <div><span class="eyebrow">FOUND SOMETHING?</span><h2>Recently Found Items</h2></div>
-        <span class="count">{{ found_items|length }} reports</span>
-    </div>
-    <div class="item-grid">
-        {% for item in found_items %}
+    <h2>🟢 Recently Found Items</h2>
+
+    <div class="item-grid" id="foundItems">
         <article class="item-card">
             <span class="tag found">FOUND</span>
-            <h3>{{ item['item_name'] }}</h3>
-            <p><b>Location:</b> {{ item['location'] }}</p>
-            <p>{{ item['description'] }}</p>
-            <p><b>Contact:</b> {{ item['contact'] }}</p>
-            {% if session.get('user_id') %}
-                <a class="btn primary small" href="{{ url_for('claim_item', item_id=item['id']) }}">Claim This Item</a>
-            {% else %}
-                <a class="btn secondary small" href="{{ url_for('login') }}">Login to Claim</a>
-            {% endif %}
+            <h3>Samsung Phone</h3>
+            <p><b>Location:</b> College Canteen</p>
+            <p>Blue Samsung phone found near the canteen.</p>
+            <button class="btn" onclick="claimItem('Samsung Phone')">Claim This Item</button>
         </article>
-        {% else %}
-        <p class="empty">No found items reported yet.</p>
-        {% endfor %}
+
+        <article class="item-card">
+            <span class="tag found">FOUND</span>
+            <h3>Water Bottle</h3>
+            <p><b>Location:</b> Sports Ground</p>
+            <p>Blue water bottle found near the ground.</p>
+            <button class="btn" onclick="claimItem('Water Bottle')">Claim This Item</button>
+        </article>
     </div>
 </section>
-{% endblock %}
+
+<section class="section" id="report">
+    <h2>📝 Report an Item</h2>
+
+    <div class="report-box">
+        <form id="reportForm">
+            <label>Item Name</label>
+            <input type="text" id="itemName" placeholder="Enter item name" required>
+
+            <label>Item Type</label>
+            <select id="itemType">
+                <option value="Lost">Lost</option>
+                <option value="Found">Found</option>
+            </select>
+
+            <label>Location</label>
+            <input type="text" id="location" placeholder="Enter location" required>
+
+            <label>Description</label>
+            <textarea id="description" placeholder="Describe your item" required></textarea>
+
+            <button class="btn" type="submit">Submit Report</button>
+            <p class="message" id="message"></p>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 FindIt – Campus Lost & Found Portal</p>
+    <p>Helping lost belongings find their owners ❤️</p>
+</footer>
+
+<script>
+    function claimItem(name) {
+        alert("Demo only: Claim request for " + name + ". No real claim is submitted.");
+    }
+
+    document.getElementById("reportForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("itemName").value;
+        const type = document.getElementById("itemType").value;
+        const location = document.getElementById("location").value;
+        const description = document.getElementById("description").value;
+
+        const card = document.createElement("article");
+        card.className = "item-card";
+
+        card.innerHTML = `
+            <span class="tag ${type === "Lost" ? "lost" : "found"}">${type.toUpperCase()}</span>
+            <h3></h3>
+            <p class="location"></p>
+            <p class="description"></p>
+        `;
+
+        card.querySelector("h3").textContent = name;
+        card.querySelector(".location").textContent = "Location: " + location;
+        card.querySelector(".description").textContent = description;
+
+        document.getElementById(type === "Lost" ? "lostItems" : "foundItems").prepend(card);
+
+        document.getElementById("message").textContent = "Your demo report was added successfully!";
+
+        this.reset();
+    });
+</script>
+
+</body>
+</html>
