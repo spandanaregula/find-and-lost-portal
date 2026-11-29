@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div>
+        <span class="eyebrow">CAMPUS LOST & FOUND PORTAL</span>
+        <h1>Lost something?<br><span>Find it here.</span></h1>
+        <p>Report lost belongings, share found items and help return things to their owners.</p>
+        <div class="actions">
+            {% if session.get('user_id') %}
+                <a class="btn primary" href="{{ url_for('report') }}">Report an Item</a>
+                <a class="btn secondary" href="{{ url_for('dashboard') }}">My Dashboard</a>
+            {% else %}
+                <a class="btn primary" href="{{ url_for('register') }}">Get Started</a>
+                <a class="btn secondary" href="{{ url_for('login') }}">Login</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="hero-art">
+        <div class="art-circle">⌕</div>
+        <div class="art-note">One campus. One community. Things find their way back.</div>
+    </div>
+</section>
+
+<section class="section" id="lost">
+    <div class="section-heading">
+        <div><span class="eyebrow">NEEDS HELP</span><h2>Recently Lost Items</h2></div>
+        <span class="count">{{ lost_items|length }} reports</span>
+    </div>
+    <div class="item-grid">
+        {% for item in lost_items %}
+        <article class="item-card">
+            <span class="tag lost">LOST</span>
+            <h3>{{ item['item_name'] }}</h3>
+            <p><b>Location:</b> {{ item['location'] }}</p>
+            <p>{{ item['description'] }}</p>
+            <p><b>Contact:</b> {{ item['contact'] }}</p>
+        </article>
+        {% else %}
+        <p class="empty">No lost items reported yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section" id="found">
+    <div class="section-heading">
+        <div><span class="eyebrow">FOUND SOMETHING?</span><h2>Recently Found Items</h2></div>
+        <span class="count">{{ found_items|length }} reports</span>
+    </div>
+    <div class="item-grid">
+        {% for item in found_items %}
+        <article class="item-card">
+            <span class="tag found">FOUND</span>
+            <h3>{{ item['item_name'] }}</h3>
+            <p><b>Location:</b> {{ item['location'] }}</p>
+            <p>{{ item['description'] }}</p>
+            <p><b>Contact:</b> {{ item['contact'] }}</p>
+            {% if session.get('user_id') %}
+                <a class="btn primary small" href="{{ url_for('claim_item', item_id=item['id']) }}">Claim This Item</a>
+            {% else %}
+                <a class="btn secondary small" href="{{ url_for('login') }}">Login to Claim</a>
+            {% endif %}
+        </article>
+        {% else %}
+        <p class="empty">No found items reported yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
