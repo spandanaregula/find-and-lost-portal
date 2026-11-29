@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | FindIt{% endblock %}
+{% block content %}
+<section class="section dashboard">
+    <span class="eyebrow">YOUR SPACE</span>
+    <h2>Welcome, {{ session.get('username') }}!</h2>
+    <div class="stats">
+        <div class="stat"><strong>{{ lost_count }}</strong><span>Lost Reports</span></div>
+        <div class="stat"><strong>{{ found_count }}</strong><span>Found Reports</span></div>
+        <div class="stat"><strong>{{ reports|length }}</strong><span>Total Reports</span></div>
+    </div>
+    <div class="section-heading"><h2>My Reports</h2><a class="btn primary small" href="{{ url_for('report') }}">+ New Report</a></div>
+    <div class="item-grid">
+        {% for item in reports %}
+        <article class="item-card">
+            <span class="tag {{ item['item_type']|lower }}">{{ item['item_type'] }}</span>
+            <h3>{{ item['item_name'] }}</h3>
+            <p><b>Location:</b> {{ item['location'] }}</p>
+            <p>{{ item['description'] }}</p>
+            <p><b>Contact:</b> {{ item['contact'] }}</p>
+            <div class="actions">
+                <a class="btn secondary small" href="{{ url_for('edit', item_id=item['id']) }}">Edit</a>
+                <form method="POST" action="{{ url_for('delete', item_id=item['id']) }}" onsubmit="return confirm('Delete this report?')">
+                    <button class="btn danger small" type="submit">Delete</button>
+                </form>
+            </div>
+        </article>
+        {% else %}
+        <p class="empty">You have not submitted any reports yet.</p>
+        {% endfor %}
+    </div>
+
+    <div class="section-heading"><h2>My Claims</h2></div>
+    <div class="item-grid">
+        {% for claim in claims %}
+        <article class="item-card">
+            <h3>{{ claim['item_name'] }}</h3>
+            <p>{{ claim['message'] }}</p>
+            <span class="status">{{ claim['status'] }}</span>
+        </article>
+        {% else %}
+        <p class="empty">You have not submitted any claims yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

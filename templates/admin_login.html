@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Admin Login | FindIt{% endblock %}
+{% block content %}
+<section class="auth-section">
+    <form method="POST" class="form-card">
+        <span class="eyebrow">ADMIN ACCESS</span>
+        <h2>Admin Login</h2>
+        <label>Username</label>
+        <input name="username" required>
+        <label>Password</label>
+        <input type="password" name="password" required>
+        <button class="btn primary full" type="submit">Login as Admin</button>
+    </form>
+</section>
+{% endblock %}

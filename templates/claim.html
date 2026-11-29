@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Claim Item | FindIt{% endblock %}
+{% block content %}
+<section class="auth-section">
+    <form method="POST" class="form-card wide">
+        <span class="eyebrow">IS THIS YOURS?</span>
+        <h2>Claim Found Item</h2>
+        <div class="claim-item">
+            <h3>{{ item['item_name'] }}</h3>
+            <p><b>Location:</b> {{ item['location'] }}</p>
+            <p>{{ item['description'] }}</p>
+        </div>
+        <label>Why does this item belong to you?</label>
+        <textarea name="message" placeholder="Describe identifying details..." required></textarea>
+        <button class="btn primary full" type="submit">Submit Claim</button>
+    </form>
+</section>
+{% endblock %}

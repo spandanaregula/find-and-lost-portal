@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Report Item | FindIt{% endblock %}
+{% block content %}
+<section class="auth-section">
+    <form method="POST" class="form-card wide">
+        <span class="eyebrow">HELP THE COMMUNITY</span>
+        <h2>Report an Item</h2>
+        <label>Item Name</label>
+        <input name="item_name" placeholder="e.g. Blue Water Bottle" required>
+        <label>Report Type</label>
+        <select name="item_type" required>
+            <option value="Lost">Lost Item</option>
+            <option value="Found">Found Item</option>
+        </select>
+        <label>Location</label>
+        <input name="location" placeholder="Where was it lost or found?" required>
+        <label>Description</label>
+        <textarea name="description" placeholder="Describe the item..." required></textarea>
+        <label>Contact Information</label>
+        <input name="contact" placeholder="Phone number or email" required>
+        <button class="btn primary full" type="submit">Submit Report</button>
+    </form>
+</section>
+{% endblock %}

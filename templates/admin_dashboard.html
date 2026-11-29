@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | FindIt{% endblock %}
+{% block content %}
+<section class="section dashboard">
+    <div class="section-heading">
+        <div><span class="eyebrow">CONTROL CENTER</span><h2>FindIt Admin Dashboard</h2></div>
+        <a class="btn secondary small" href="{{ url_for('admin_logout') }}">Admin Logout</a>
+    </div>
+    <div class="stats">
+        <div class="stat"><strong>{{ stats.users }}</strong><span>Users</span></div>
+        <div class="stat"><strong>{{ stats.reports }}</strong><span>Reports</span></div>
+        <div class="stat"><strong>{{ stats.lost }}</strong><span>Lost</span></div>
+        <div class="stat"><strong>{{ stats.found }}</strong><span>Found</span></div>
+        <div class="stat"><strong>{{ stats.pending }}</strong><span>Pending Claims</span></div>
+    </div>
+
+    <div class="section-heading"><h2>Registered Users</h2></div>
+    <div class="table-wrap"><table>
+        <tr><th>Username</th><th>Email</th><th>Action</th></tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user['username'] }}</td><td>{{ user['email'] }}</td>
+            <td><form method="POST" action="{{ url_for('admin_delete_user', user_id=user['id']) }}" onsubmit="return confirm('Delete this user and their reports?')"><button class="btn danger small">Delete</button></form></td>
+        </tr>
+        {% else %}<tr><td colspan="3">No users registered.</td></tr>{% endfor %}
+    </table></div>
+
+    <div class="section-heading"><h2>All Reports</h2></div>
+    <div class="table-wrap"><table>
+        <tr><th>Item</th><th>Type</th><th>Location</th><th>Contact</th><th>Action</th></tr>
+        {% for item in reports %}
+        <tr>
+            <td>{{ item['item_name'] }}</td><td>{{ item['item_type'] }}</td><td>{{ item['location'] }}</td><td>{{ item['contact'] }}</td>
+            <td><form method="POST" action="{{ url_for('admin_delete_report', item_id=item['id']) }}" onsubmit="return confirm('Delete this report?')"><button class="btn danger small">Delete</button></form></td>
+        </tr>
+        {% else %}<tr><td colspan="5">No reports available.</td></tr>{% endfor %}
+    </table></div>
+
+    <div class="section-heading"><h2>Claim Requests</h2></div>
+    <div class="item-grid">
+        {% for claim in claims %}
+        <article class="item-card">
+            <h3>{{ claim['item_name'] }}</h3>
+            <p><b>Claimant:</b> {{ claim['claimant_username'] }}</p>
+            <p>{{ claim['message'] }}</p>
+            <span class="status">{{ claim['status'] }}</span>
+            {% if claim['status'] == 'Pending' %}
+            <div class="actions">
+                <form method="POST" action="{{ url_for('admin_update_claim', claim_id=claim['id'], action='approve') }}"><button class="btn primary small">Approve</button></form>
+                <form method="POST" action="{{ url_for('admin_update_claim', claim_id=claim['id'], action='reject') }}"><button class="btn danger small">Reject</button></form>
+            </div>
+            {% endif %}
+        </article>
+        {% else %}
+        <p class="empty">No claim requests yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

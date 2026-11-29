@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Edit Report | FindIt{% endblock %}
+{% block content %}
+<section class="auth-section">
+    <form method="POST" class="form-card wide">
+        <span class="eyebrow">UPDATE YOUR REPORT</span>
+        <h2>Edit Item</h2>
+        <label>Item Name</label>
+        <input name="item_name" value="{{ item['item_name'] }}" required>
+        <label>Report Type</label>
+        <select name="item_type">
+            <option value="Lost" {% if item['item_type']=='Lost' %}selected{% endif %}>Lost</option>
+            <option value="Found" {% if item['item_type']=='Found' %}selected{% endif %}>Found</option>
+        </select>
+        <label>Location</label>
+        <input name="location" value="{{ item['location'] }}" required>
+        <label>Description</label>
+        <textarea name="description" required>{{ item['description'] }}</textarea>
+        <label>Contact</label>
+        <input name="contact" value="{{ item['contact'] }}" required>
+        <button class="btn primary full" type="submit">Save Changes</button>
+    </form>
+</section>
+{% endblock %}
