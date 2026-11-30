@@ -41,6 +41,10 @@
             font-weight: bold;
         }
 
+        nav a:hover {
+            color: #c4b5fd;
+        }
+
         .hero {
             padding: 75px 8%;
             background: linear-gradient(120deg, #ddd6fe, #c7d2fe);
@@ -76,6 +80,7 @@
             border-radius: 8px;
             text-decoration: none;
             cursor: pointer;
+            font-size: 15px;
         }
 
         .btn:hover {
@@ -114,6 +119,7 @@
             border-radius: 14px;
             box-shadow: 0 5px 18px #30206d15;
             border: 1px solid #e5ddff;
+            overflow-wrap: anywhere;
         }
 
         .item-card h3 {
@@ -159,6 +165,138 @@
             margin: 10px 0 17px;
             border: 1px solid #d5c9f5;
             border-radius: 7px;
+            font-size: 15px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        .message {
+            margin-top: 12px;
+            color: #15803d;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .empty {
+            color: #777;
+            padding: 15px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background: rgba(20, 10, 50, 0.7);
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 16px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 15px;
+            color: #30206d;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            border: none;
+            background: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .claims-box {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px #30206d15;
+        }
+
+        .claim-entry {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            line-height: 1.7;
+        }
+
+        .claim-entry:last-child {
+            border-bottom: none;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: bold;
+        }
+
+        .status.approved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status.rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .admin-note {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .admin-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .btn.approve {
+            background: #16834a;
+        }
+
+        .btn.approve:hover {
+            background: #116638;
+        }
+
+        .btn.reject {
+            background: #c62828;
+        }
+
+        .btn.reject:hover {
+            background: #991b1b;
         }
 
         footer {
@@ -166,12 +304,33 @@
             color: white;
             text-align: center;
             padding: 22px;
+            line-height: 1.8;
         }
 
-        .message {
-            margin-top: 12px;
-            color: #15803d;
-            font-weight: bold;
+        @media(max-width: 600px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-art {
+                width: 140px;
+                height: 140px;
+                font-size: 80px;
+            }
+
+            .section {
+                padding: 35px 6%;
+            }
         }
     </style>
 </head>
@@ -180,19 +339,28 @@
 
 <header>
     <h2>FindIt 🔍</h2>
+
     <nav>
         <a href="#home">Home</a>
         <a href="#lost">Lost Items</a>
         <a href="#found">Found Items</a>
         <a href="#report">Report Item</a>
+        <a href="#claims">My Demo Claims</a>
+        <a href="#admin">Admin Dashboard</a>
     </nav>
 </header>
 
 <section class="hero" id="home">
     <div>
         <p><b>CAMPUS LOST & FOUND PORTAL</b></p>
+
         <h1>Lost something?<br><span>Find it here.</span></h1>
-        <p>Report lost belongings, share found items and help return things to their owners.</p>
+
+        <p>
+            Report lost belongings, share found items and help
+            return things to their owners.
+        </p>
+
         <a href="#report" class="btn">Report an Item</a>
         <a href="#found" class="btn">Explore Found Items</a>
     </div>
@@ -202,44 +370,12 @@
 
 <section class="section" id="lost">
     <h2>🔴 Recently Lost Items</h2>
-
-    <div class="item-grid" id="lostItems">
-        <article class="item-card">
-            <span class="tag lost">LOST</span>
-            <h3>HP Laptop</h3>
-            <p><b>Location:</b> College Library</p>
-            <p>Black HP laptop lost in the library.</p>
-        </article>
-
-        <article class="item-card">
-            <span class="tag lost">LOST</span>
-            <h3>Student ID Card</h3>
-            <p><b>Location:</b> College Block</p>
-            <p>Student ID card lost near the classroom.</p>
-        </article>
-    </div>
+    <div class="item-grid" id="lostItems"></div>
 </section>
 
 <section class="section" id="found">
     <h2>🟢 Recently Found Items</h2>
-
-    <div class="item-grid" id="foundItems">
-        <article class="item-card">
-            <span class="tag found">FOUND</span>
-            <h3>Samsung Phone</h3>
-            <p><b>Location:</b> College Canteen</p>
-            <p>Blue Samsung phone found near the canteen.</p>
-            <button class="btn" onclick="claimItem('Samsung Phone')">Claim This Item</button>
-        </article>
-
-        <article class="item-card">
-            <span class="tag found">FOUND</span>
-            <h3>Water Bottle</h3>
-            <p><b>Location:</b> Sports Ground</p>
-            <p>Blue water bottle found near the ground.</p>
-            <button class="btn" onclick="claimItem('Water Bottle')">Claim This Item</button>
-        </article>
-    </div>
+    <div class="item-grid" id="foundItems"></div>
 </section>
 
 <section class="section" id="report">
@@ -247,26 +383,105 @@
 
     <div class="report-box">
         <form id="reportForm">
+
             <label>Item Name</label>
-            <input type="text" id="itemName" placeholder="Enter item name" required>
+            <input type="text" id="itemName"
+                   placeholder="Enter item name" required>
 
             <label>Item Type</label>
-            <select id="itemType">
+            <select id="itemType" required>
                 <option value="Lost">Lost</option>
                 <option value="Found">Found</option>
             </select>
 
             <label>Location</label>
-            <input type="text" id="location" placeholder="Enter location" required>
+            <input type="text" id="location"
+                   placeholder="Enter location" required>
 
             <label>Description</label>
-            <textarea id="description" placeholder="Describe your item" required></textarea>
+            <textarea id="description"
+                      placeholder="Describe your item" required></textarea>
 
-            <button class="btn" type="submit">Submit Report</button>
-            <p class="message" id="message"></p>
+            <button class="btn" type="submit">
+                Submit Report
+            </button>
+
+            <p class="message" id="reportMessage"></p>
         </form>
     </div>
 </section>
+
+<section class="section" id="claims">
+    <h2>📋 My Demo Claims</h2>
+
+    <div class="claims-box" id="claimsList">
+        <p>No claims submitted yet.</p>
+    </div>
+</section>
+
+<section class="section" id="admin">
+    <h2>🛡️ Admin Dashboard</h2>
+
+    <div class="claims-box">
+
+        <div class="admin-note">
+            <b>Demo notice:</b> This admin dashboard is for project
+            presentation only. It is not protected by real admin login.
+            Claims and status changes are stored only in this browser
+            using localStorage.
+        </div>
+
+        <h3>Manage Claim Requests</h3>
+
+        <div id="adminClaims">
+            <p class="empty">No claims available.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CLAIM FORM POPUP -->
+
+<div class="modal" id="claimModal">
+
+    <div class="modal-content">
+
+        <button class="close-btn" id="closeModal" type="button">
+            &times;
+        </button>
+
+        <h2>Claim Found Item</h2>
+
+        <p id="claimItemTitle"></p>
+
+        <form id="claimForm">
+
+            <label>Your Name</label>
+            <input type="text" id="claimName"
+                   placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="claimEmail"
+                   placeholder="Enter your email" required>
+
+            <label>Contact Number</label>
+            <input type="tel" id="claimContact"
+                   placeholder="Enter contact number" required>
+
+            <label>Why are you claiming this item?</label>
+            <textarea id="claimReason"
+                      placeholder="Explain how this item belongs to you"
+                      required></textarea>
+
+            <button class="btn submit-btn" type="submit">
+                Submit Claim
+            </button>
+
+            <p class="message" id="claimMessage"></p>
+
+        </form>
+    </div>
+</div>
 
 <footer>
     <p>© 2026 FindIt – Campus Lost & Found Portal</p>
@@ -274,38 +489,439 @@
 </footer>
 
 <script>
-    function claimItem(name) {
-        alert("Demo only: Claim request for " + name + ". No real claim is submitted.");
+
+    // INITIAL SAMPLE ITEMS
+
+    const defaultItems = [
+        {
+            id: 1,
+            name: "HP Laptop",
+            type: "Lost",
+            location: "College Library",
+            description: "Black HP laptop lost in the library."
+        },
+        {
+            id: 2,
+            name: "Student ID Card",
+            type: "Lost",
+            location: "College Block",
+            description: "Student ID card lost near the classroom."
+        },
+        {
+            id: 3,
+            name: "watch",
+            type: "Found",
+            location: "Computer Lab",
+            description: "It is in black colour."
+        },
+        {
+            id: 4,
+            name: "Samsung Phone",
+            type: "Found",
+            location: "College Canteen",
+            description: "Blue Samsung phone found near the canteen."
+        },
+        {
+            id: 5,
+            name: "Water Bottle",
+            type: "Found",
+            location: "Sports Ground",
+            description: "Blue water bottle found near the ground."
+        }
+    ];
+
+    function loadData(key, defaultValue) {
+        try {
+            const saved = localStorage.getItem(key);
+
+            if (saved !== null) {
+                const parsed = JSON.parse(saved);
+
+                if (Array.isArray(parsed)) {
+                    return parsed;
+                }
+            }
+        } catch (error) {
+            console.error("Could not load saved data:", error);
+        }
+
+        return defaultValue.map(item => ({ ...item }));
     }
 
-    document.getElementById("reportForm").addEventListener("submit", function(event) {
-        event.preventDefault();
+    let items = loadData("finditItems", defaultItems);
+    let claims = loadData("finditClaims", []);
 
-        const name = document.getElementById("itemName").value;
-        const type = document.getElementById("itemType").value;
-        const location = document.getElementById("location").value;
-        const description = document.getElementById("description").value;
+    let selectedItem = null;
+
+    function saveData() {
+        try {
+            localStorage.setItem("finditItems", JSON.stringify(items));
+            localStorage.setItem("finditClaims", JSON.stringify(claims));
+            return true;
+        } catch (error) {
+            alert("Browser storage is unavailable. Your changes may not be saved.");
+            return false;
+        }
+    }
+
+    // DISPLAY ITEMS
+
+    function displayItems() {
+
+        const lostContainer = document.getElementById("lostItems");
+        const foundContainer = document.getElementById("foundItems");
+
+        lostContainer.replaceChildren();
+        foundContainer.replaceChildren();
+
+        const lostItems = items.filter(item => item.type === "Lost");
+        const foundItems = items.filter(item => item.type === "Found");
+
+        if (lostItems.length === 0) {
+            lostContainer.innerHTML =
+                '<p class="empty">No lost items reported yet.</p>';
+        }
+
+        if (foundItems.length === 0) {
+            foundContainer.innerHTML =
+                '<p class="empty">No found items reported yet.</p>';
+        }
+
+        lostItems.forEach(item => {
+            lostContainer.appendChild(createItemCard(item));
+        });
+
+        foundItems.forEach(item => {
+            foundContainer.appendChild(createItemCard(item));
+        });
+    }
+
+    // CREATE ITEM CARD
+
+    function createItemCard(item) {
 
         const card = document.createElement("article");
         card.className = "item-card";
 
-        card.innerHTML = `
-            <span class="tag ${type === "Lost" ? "lost" : "found"}">${type.toUpperCase()}</span>
-            <h3></h3>
-            <p class="location"></p>
-            <p class="description"></p>
-        `;
+        const tag = document.createElement("span");
+        tag.className = "tag " +
+            (item.type === "Lost" ? "lost" : "found");
+        tag.textContent = item.type.toUpperCase();
 
-        card.querySelector("h3").textContent = name;
-        card.querySelector(".location").textContent = "Location: " + location;
-        card.querySelector(".description").textContent = description;
+        const heading = document.createElement("h3");
+        heading.textContent = item.name;
 
-        document.getElementById(type === "Lost" ? "lostItems" : "foundItems").prepend(card);
+        const location = document.createElement("p");
 
-        document.getElementById("message").textContent = "Your demo report was added successfully!";
+        const bold = document.createElement("b");
+        bold.textContent = "Location: ";
 
-        this.reset();
-    });
+        location.appendChild(bold);
+        location.appendChild(document.createTextNode(item.location));
+
+        const description = document.createElement("p");
+        description.textContent = item.description;
+
+        card.append(tag, heading, location, description);
+
+        if (item.type === "Found") {
+
+            const button = document.createElement("button");
+            button.className = "btn";
+            button.type = "button";
+            button.textContent = "Claim This Item";
+
+            button.addEventListener("click", function() {
+                openClaimForm(item);
+            });
+
+            card.appendChild(button);
+        }
+
+        return card;
+    }
+
+    // OPEN CLAIM FORM
+
+    function openClaimForm(item) {
+
+        selectedItem = item;
+
+        document.getElementById("claimItemTitle").textContent =
+            "You are claiming: " + item.name;
+
+        document.getElementById("claimMessage").textContent = "";
+
+        document.getElementById("claimForm").reset();
+
+        document.getElementById("claimModal").style.display = "flex";
+    }
+
+    // CLOSE CLAIM FORM
+
+    function closeClaimForm() {
+
+        document.getElementById("claimModal").style.display = "none";
+
+        selectedItem = null;
+    }
+
+    document.getElementById("closeModal").addEventListener(
+        "click",
+        closeClaimForm
+    );
+
+    document.getElementById("claimModal").addEventListener(
+        "click",
+        function(event) {
+            if (event.target === this) {
+                closeClaimForm();
+            }
+        }
+    );
+
+    // SUBMIT CLAIM
+
+    document.getElementById("claimForm").addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+            if (!selectedItem) {
+                alert("Please select an item first.");
+                return;
+            }
+
+            const claim = {
+                id: Date.now(),
+                itemId: selectedItem.id,
+                itemName: selectedItem.name,
+                name: document.getElementById("claimName").value.trim(),
+                email: document.getElementById("claimEmail").value.trim(),
+                contact: document.getElementById("claimContact").value.trim(),
+                reason: document.getElementById("claimReason").value.trim(),
+                status: "Submitted"
+            };
+
+            if (!claim.name || !claim.email ||
+                !claim.contact || !claim.reason) {
+                alert("Please fill in all claim details.");
+                return;
+            }
+
+            claims.unshift(claim);
+
+            if (!saveData()) {
+                claims.shift();
+                return;
+            }
+
+            displayClaims();
+            displayAdminClaims();
+
+            alert("Claim submitted successfully for " + claim.itemName + "!");
+
+            closeClaimForm();
+
+            document.getElementById("claims").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+    );
+
+    // CREATE CLAIM CARD
+
+    function createClaimEntry(claim) {
+
+        const entry = document.createElement("div");
+        entry.className = "claim-entry";
+
+        const title = document.createElement("h3");
+        title.textContent = "Item: " + claim.itemName;
+
+        const name = document.createElement("p");
+        name.textContent = "Claimed by: " + claim.name;
+
+        const email = document.createElement("p");
+        email.textContent = "Email: " + claim.email;
+
+        const contact = document.createElement("p");
+        contact.textContent = "Contact: " + claim.contact;
+
+        const reason = document.createElement("p");
+        reason.textContent = "Reason: " + claim.reason;
+
+        const status = document.createElement("span");
+        status.className = "status " + claim.status.toLowerCase();
+        status.textContent = "Status: " + claim.status;
+
+        entry.append(title, name, email, contact, reason, status);
+
+        return entry;
+    }
+
+    // DISPLAY STUDENT CLAIMS
+
+    function displayClaims() {
+
+        const container = document.getElementById("claimsList");
+        container.replaceChildren();
+
+        if (claims.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "empty";
+            empty.textContent = "No claims submitted yet.";
+            container.appendChild(empty);
+            return;
+        }
+
+        claims.forEach(claim => {
+            container.appendChild(createClaimEntry(claim));
+        });
+    }
+
+    // APPROVE OR REJECT CLAIM
+
+    function updateClaimStatus(claimId, newStatus) {
+
+        const claim = claims.find(item => item.id === claimId);
+
+        if (!claim) {
+            alert("Claim not found.");
+            return;
+        }
+
+        if (claim.status !== "Submitted") {
+            alert("This claim has already been reviewed.");
+            return;
+        }
+
+        const oldStatus = claim.status;
+        claim.status = newStatus;
+
+        if (!saveData()) {
+            claim.status = oldStatus;
+            return;
+        }
+
+        displayClaims();
+        displayAdminClaims();
+
+        alert("Claim status updated to " + newStatus + "!");
+    }
+
+    // DISPLAY ADMIN CLAIMS
+
+    function displayAdminClaims() {
+
+        const container = document.getElementById("adminClaims");
+        container.replaceChildren();
+
+        if (claims.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "empty";
+            empty.textContent = "No claims available.";
+            container.appendChild(empty);
+            return;
+        }
+
+        claims.forEach(claim => {
+
+            const entry = createClaimEntry(claim);
+
+            if (claim.status === "Submitted") {
+
+                const actions = document.createElement("div");
+                actions.className = "admin-actions";
+
+                const approveButton = document.createElement("button");
+                approveButton.type = "button";
+                approveButton.className = "btn approve";
+                approveButton.textContent = "Approve";
+
+                approveButton.addEventListener("click", function() {
+                    updateClaimStatus(claim.id, "Approved");
+                });
+
+                const rejectButton = document.createElement("button");
+                rejectButton.type = "button";
+                rejectButton.className = "btn reject";
+                rejectButton.textContent = "Reject";
+
+                rejectButton.addEventListener("click", function() {
+                    updateClaimStatus(claim.id, "Rejected");
+                });
+
+                actions.append(approveButton, rejectButton);
+                entry.appendChild(actions);
+
+            } else {
+
+                const reviewed = document.createElement("p");
+                reviewed.className = "empty";
+                reviewed.textContent = "This claim has already been reviewed.";
+
+                entry.appendChild(reviewed);
+            }
+
+            container.appendChild(entry);
+        });
+    }
+
+    // SUBMIT NEW ITEM REPORT
+
+    document.getElementById("reportForm").addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("itemName").value.trim();
+            const type = document.getElementById("itemType").value;
+            const location = document.getElementById("location").value.trim();
+            const description = document.getElementById("description").value.trim();
+
+            if (!name || !location || !description) {
+                alert("Please fill in all item details.");
+                return;
+            }
+
+            const newItem = {
+                id: Date.now(),
+                name: name,
+                type: type,
+                location: location,
+                description: description
+            };
+
+            items.unshift(newItem);
+
+            if (!saveData()) {
+                items.shift();
+                return;
+            }
+
+            displayItems();
+
+            document.getElementById("reportMessage").textContent =
+                "Your " + type.toLowerCase() +
+                " item was reported successfully!";
+
+            this.reset();
+
+            document.getElementById("report").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+    );
+
+    // INITIAL PAGE LOAD
+
+    displayItems();
+    displayClaims();
+    displayAdminClaims();
+
 </script>
 
 </body>
